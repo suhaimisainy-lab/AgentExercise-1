@@ -1,13 +1,402 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>myapp</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
-</html>
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>LionCity Planner | Effortless Singapore Trip Planning</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-fixed-dim": "#91ccff",
+                    "surface-tint": "#c00015",
+                    "on-secondary-fixed-variant": "#454747",
+                    "on-background": "#191c1d",
+                    "inverse-on-surface": "#f0f1f2",
+                    "secondary-container": "#dfe0e0",
+                    "surface-dim": "#d9dadb",
+                    "tertiary-fixed": "#cce5ff",
+                    "on-primary-container": "#fffbff",
+                    "on-error": "#ffffff",
+                    "surface-variant": "#e1e3e4",
+                    "on-secondary-fixed": "#1a1c1c",
+                    "on-primary-fixed-variant": "#93000d",
+                    "primary-fixed-dim": "#ffb4ab",
+                    "on-tertiary-container": "#fcfcff",
+                    "surface-container-high": "#e7e8e9",
+                    "surface-container-low": "#f3f4f5",
+                    "on-tertiary-fixed": "#001e31",
+                    "secondary": "#5d5f5f",
+                    "on-primary-fixed": "#410002",
+                    "on-primary": "#ffffff",
+                    "tertiary": "#006193",
+                    "on-error-container": "#93000a",
+                    "on-secondary": "#ffffff",
+                    "primary": "#ed1b24",
+                    "secondary-fixed-dim": "#c6c6c7",
+                    "tertiary-container": "#007bb8",
+                    "outline": "#936e6a",
+                    "surface-container-highest": "#e1e3e4",
+                    "surface-bright": "#f8f9fa",
+                    "primary-fixed": "#ffdad6",
+                    "background": "#f8f9fa",
+                    "on-secondary-container": "#616363",
+                    "inverse-surface": "#2e3132",
+                    "surface-container": "#edeeef",
+                    "on-surface-variant": "#5e3f3c",
+                    "on-tertiary": "#ffffff",
+                    "error": "#ba1a1a",
+                    "secondary-fixed": "#e2e2e2",
+                    "on-surface": "#191c1d",
+                    "error-container": "#ffdad6",
+                    "on-tertiary-fixed-variant": "#004b72",
+                    "surface-container-lowest": "#ffffff",
+                    "inverse-primary": "#ffb4ab",
+                    "primary-container": "#e71420",
+                    "outline-variant": "#e8bcb7",
+                    "surface": "#f8f9fa",
+                    "deep-navy": "#191c1d"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.5rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-tablet": "40px",
+                    "container-max": "1280px",
+                    "margin-mobile": "20px",
+                    "margin-desktop": "80px",
+                    "gutter": "24px",
+                    "unit": "8px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Plus Jakarta Sans"],
+                    "body-lg": ["Plus Jakarta Sans"],
+                    "display-lg": ["Plus Jakarta Sans"],
+                    "label-md": ["Plus Jakarta Sans"],
+                    "label-sm": ["Plus Jakarta Sans"],
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "display-lg-mobile": ["Plus Jakarta Sans"],
+                    "body-md": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "display-lg-mobile": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .hero-gradient {
+            background: linear-gradient(rgba(237, 27, 36, 0.4), rgba(153, 0, 13, 0.7));
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(8px);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md">
+<!-- TopNavBar (Replaced with Component 5 Predicted) -->
+<nav class="w-full top-0 sticky z-50 bg-surface border-b border-secondary-container h-20">
+<div class="max-w-container-max mx-auto px-margin-desktop h-full flex justify-between items-center">
+<div class="font-headline-md text-headline-md font-bold text-primary">LionCity Planner</div>
+<div class="hidden md:flex items-center gap-8 font-body-md text-body-md">
+<a class="text-primary font-bold border-b-2 border-primary pb-1 cursor-pointer active:opacity-80" href="#">Planning</a>
+<a class="text-secondary hover:text-primary transition-colors cursor-pointer active:opacity-80" href="#">Bookings</a>
+<a class="text-secondary hover:text-primary transition-colors cursor-pointer active:opacity-80" href="#">Tips</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="font-label-md text-label-md text-primary cursor-pointer active:opacity-80 transition-colors">Sign In</button>
+<button class="bg-primary text-on-primary px-6 py-2 rounded-full font-label-md text-label-md hover:opacity-90 transition-all cursor-pointer active:opacity-80">Start Planning</button>
+</div>
+</div>
+</nav>
+<!-- Hero Section -->
+<header class="relative w-full h-[870px] flex items-center justify-center overflow-hidden">
+<img alt="Marina Bay Sands Singapore" class="absolute inset-0 w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCPKm2S_ssS6ZBkCUnRaqLhLaXUSwZLF-qcPbD36hqWU6ygkzau29p9LhBRfYRIP6vXF5EZTFyGxdUWK_U_8v8Kjov284T3P0HIY0UYML1YQiOz-XhskANMYnVVG9fnhvmi_DuXrc6p-9UaARyUNC-YHwQrvNJ-Rzq7eyAliP1C0qbkcpICfIbG9HtwLswtHqg4l7-TUVeqGqhzeg_MWP03saztAtADgbH2UPQ17fHTUpAM44I9Ez5AGi2mYLm_H2HBsWHkPZ-i7JQ"/>
+<div class="absolute inset-0 hero-gradient"></div>
+<div class="relative z-10 text-center px-margin-mobile max-w-4xl">
+<h1 class="font-display-lg text-display-lg text-on-primary mb-6">Effortless Singapore Trip Planning</h1>
+<p class="font-body-lg text-body-lg text-on-primary/90 mb-10 max-w-2xl mx-auto">Plan your perfect Singapore getaway in minutes. Get personalized itineraries tailored to your interests, with instant booking across dining, attractions, transport, and stays—everything in one place.</p>
+<button class="bg-surface-container-lowest text-primary px-10 py-4 rounded-full font-headline-md text-headline-md hover:scale-105 transition-all shadow-lg">Start Planning Now</button>
+</div>
+</header>
+<!-- How It Works - Bento Grid -->
+<section class="py-24 px-margin-desktop max-w-container-max mx-auto">
+<div class="text-center mb-16">
+<h2 class="font-headline-lg text-headline-lg text-on-background mb-4">How It Works</h2>
+<p class="text-on-surface-variant max-w-xl mx-auto">Your journey from inspiration to itinerary in five simple steps.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-6 gap-6 h-auto md:h-[600px]">
+<!-- Step 1 -->
+<div class="md:col-span-3 bg-white p-8 rounded-xl shadow-[0_2px_4px_rgba(237,27,36,0.08)] border border-surface-container-high flex flex-col justify-between group hover:shadow-xl transition-all">
+<div>
+<span class="text-primary font-bold text-6xl opacity-20">01</span>
+<h3 class="font-headline-md text-headline-md mt-4">Tell us your interests</h3>
+<p class="text-on-surface-variant mt-2">Culture, nature, or modern attractions - we learn what makes you tick.</p>
+</div>
+<div class="flex gap-2 mt-6">
+<span class="bg-primary-fixed text-on-primary-fixed-variant px-3 py-1 rounded-full text-xs font-bold">CULTURE</span>
+<span class="bg-tertiary-fixed text-on-tertiary-fixed-variant px-3 py-1 rounded-full text-xs font-bold">NATURE</span>
+</div>
+</div>
+<!-- Step 2 -->
+<div class="md:col-span-3 bg-primary text-on-primary p-8 rounded-xl shadow-lg flex flex-col justify-center relative overflow-hidden">
+<span class="text-white font-bold text-6xl opacity-20 absolute top-4 right-8">02</span>
+<h3 class="font-headline-md text-headline-md">We suggest perfect places</h3>
+<p class="opacity-90 mt-2">Curated gems from Marina Bay Sands to hidden local spots in Sentosa.</p>
+<div class="mt-6 flex -space-x-4">
+<div class="w-12 h-12 rounded-full border-4 border-primary bg-white"></div>
+<div class="w-12 h-12 rounded-full border-4 border-primary bg-white"></div>
+<div class="w-12 h-12 rounded-full border-4 border-primary bg-white"></div>
+</div>
+</div>
+<!-- Step 3 -->
+<div class="md:col-span-2 bg-surface-container-lowest border border-surface-container-high p-8 rounded-xl flex flex-col items-center text-center shadow-sm">
+<span class="text-primary font-bold text-4xl opacity-20">03</span>
+<h3 class="font-headline-md text-headline-md mt-4">Food experiences</h3>
+<p class="text-on-surface-variant text-sm mt-2">From Michelin-star hawker stalls to skyline rooftop dining.</p>
+<span class="material-symbols-outlined text-primary mt-4 scale-150" data-icon="restaurant">restaurant</span>
+</div>
+<!-- Step 4 -->
+<div class="md:col-span-2 bg-surface-container-lowest border border-surface-container-high p-8 rounded-xl flex flex-col items-center text-center shadow-sm">
+<span class="text-primary font-bold text-4xl opacity-20">04</span>
+<h3 class="font-headline-md text-headline-md mt-4">Special add-ons</h3>
+<p class="text-on-surface-variant text-sm mt-2">Universal Studios, Night Safari, and exclusive boutique tours.</p>
+<span class="material-symbols-outlined text-primary mt-4 scale-150" data-icon="confirmation_number">confirmation_number</span>
+</div>
+<!-- Step 5 -->
+<div class="md:col-span-2 bg-primary-fixed text-on-primary-fixed p-8 rounded-xl flex flex-col justify-between shadow-sm">
+<div>
+<span class="text-primary font-bold text-4xl opacity-30">05</span>
+<h3 class="font-headline-md text-headline-md mt-4">Get your itinerary</h3>
+</div>
+<div class="mt-4 flex items-center gap-2 font-bold uppercase tracking-wider text-xs">
+<span class="material-symbols-outlined" data-icon="bolt" data-weight="fill">bolt</span>
+                Instant Booking
+            </div>
+</div>
+</div>
+</section>
+<!-- Seamless Booking Logos -->
+<section class="bg-surface-container-low py-16 px-margin-desktop">
+<div class="max-w-container-max mx-auto text-center">
+<h4 class="font-label-md text-label-md text-secondary mb-8 uppercase tracking-widest">Seamless Integrated Booking Partners</h4>
+<div class="flex flex-wrap justify-center items-center gap-12 opacity-60 grayscale hover:grayscale-0 transition-all duration-500">
+<div class="text-2xl font-extrabold text-on-background">Chope</div>
+<div class="text-2xl font-extrabold text-on-background">KLOOK</div>
+<div class="text-2xl font-extrabold text-on-background">Pelago</div>
+<div class="text-2xl font-extrabold text-on-background">Grab</div>
+<div class="text-2xl font-extrabold text-on-background">Agoda</div>
+<div class="text-2xl font-extrabold text-on-background">Booking.com</div>
+</div>
+</div>
+</section>
+<!-- Smart Features -->
+<section class="py-24 px-margin-desktop bg-white">
+<div class="max-w-container-max mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-background mb-6">Smart Tools for a Smarter Trip</h2>
+<p class="text-body-lg text-on-surface-variant mb-12">We do the heavy lifting of checking availability and finding deals so you can focus on the memories.</p>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+<div class="p-6 rounded-xl border border-surface-container-high hover:border-primary transition-colors">
+<span class="material-symbols-outlined text-primary mb-4" data-icon="event_available">event_available</span>
+<h4 class="font-bold mb-2">Live Availability</h4>
+<p class="text-sm text-on-surface-variant">Real-time slot checking for all major Singapore attractions.</p>
+</div>
+<div class="p-6 rounded-xl border border-surface-container-high hover:border-primary transition-colors">
+<span class="material-symbols-outlined text-primary mb-4" data-icon="percent">percent</span>
+<h4 class="font-bold mb-2">Bundle Deals</h4>
+<p class="text-sm text-on-surface-variant">Auto-apply discounts when combining stays and activities.</p>
+</div>
+<div class="p-6 rounded-xl border border-surface-container-high hover:border-primary transition-colors">
+<span class="material-symbols-outlined text-primary mb-4" data-icon="groups">groups</span>
+<h4 class="font-bold mb-2">Crowd Control</h4>
+<p class="text-sm text-on-surface-variant">Timed recommendations to avoid peak tourist hours.</p>
+</div>
+<div class="p-6 rounded-xl border border-surface-container-high hover:border-primary transition-colors">
+<span class="material-symbols-outlined text-primary mb-4" data-icon="wallet">wallet</span>
+<h4 class="font-bold mb-2">Unified Tickets</h4>
+<p class="text-sm text-on-surface-variant">One digital wallet for every voucher and QR code.</p>
+</div>
+</div>
+</div>
+<div class="relative rounded-3xl overflow-hidden aspect-square shadow-2xl">
+<img alt="Smart features dashboard" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCQivf-gTsj90Z0T0s9T_ZztTI-X8WqEeBFJWeM1-Wra1N827B27oiq1nI9u6R5MGH3vTkGj__Si7i21qxP4FVbH4wAvz54qGabOFRs_CadP66w0_1Kj64OG3mraHwK_Jk9uCkf_VECjm6fbEIdQEk9d4RJ1QI6U0Mo1LsaFRdK0jEI8KxND2crhmOhcIWOCJisaXFotSC_5SAn4Q3PEz09tNvgWFm8QzT-WdFgRsApVMQpq2pXzK2o5Vtam169CV6-27uXLNABRnc"/>
+<div class="absolute bottom-6 left-6 right-6 glass-card p-6 rounded-2xl border border-white/20">
+<div class="flex items-center gap-4">
+<div class="bg-primary p-2 rounded-full text-white">
+<span class="material-symbols-outlined" data-icon="notifications_active">notifications_active</span>
+</div>
+<div>
+<p class="text-sm font-bold">Crowd Alert!</p>
+<p class="text-xs text-on-surface-variant">Sentosa is busy. We've shifted your visit to 4:00 PM.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Practical Tips - Accordion -->
+<section class="py-24 px-margin-desktop bg-surface-container-low">
+<div class="max-w-4xl mx-auto">
+<h2 class="font-headline-lg text-headline-lg text-on-background text-center mb-12">Essential Singapore Tips</h2>
+<div class="space-y-4">
+<details class="group bg-white rounded-xl shadow-sm overflow-hidden" open="">
+<summary class="flex justify-between items-center p-6 cursor-pointer list-none font-bold text-on-background hover:bg-surface-container-lowest transition-colors">
+                    Booking Windows &amp; Timing
+                    <span class="material-symbols-outlined transition-transform group-open:rotate-180 text-primary" data-icon="expand_more">expand_more</span>
+</summary>
+<div class="p-6 pt-0 text-on-surface-variant border-t border-surface-container-high">
+                    Popular restaurants and attractions like Universal Studios can book out 2-3 weeks in advance. We recommend locking in your top three "must-sees" at least 14 days before arrival.
+                </div>
+</details>
+<details class="group bg-white rounded-xl shadow-sm overflow-hidden">
+<summary class="flex justify-between items-center p-6 cursor-pointer list-none font-bold text-on-background hover:bg-surface-container-lowest transition-colors">
+                    Payment &amp; Hawker Culture
+                    <span class="material-symbols-outlined transition-transform group-open:rotate-180 text-primary" data-icon="expand_more">expand_more</span>
+</summary>
+<div class="p-6 pt-0 text-on-surface-variant border-t border-surface-container-high">
+                    While Singapore is highly digital, small hawker stalls often prefer cash or local QR payments (PayNow). Keep at least $50 SGD in small notes for the best food experiences.
+                </div>
+</details>
+<details class="group bg-white rounded-xl shadow-sm overflow-hidden">
+<summary class="flex justify-between items-center p-6 cursor-pointer list-none font-bold text-on-background hover:bg-surface-container-lowest transition-colors">
+                    Transport (SimplyGo &amp; MRT)
+                    <span class="material-symbols-outlined transition-transform group-open:rotate-180 text-primary" data-icon="expand_more">expand_more</span>
+</summary>
+<div class="p-6 pt-0 text-on-surface-variant border-t border-surface-container-high">
+                    Don't bother with tourist passes. Use your contactless credit card or phone (Apple/Google Pay) directly at MRT gantries via SimplyGo for the most efficient travel.
+                </div>
+</details>
+<details class="group bg-white rounded-xl shadow-sm overflow-hidden">
+<summary class="flex justify-between items-center p-6 cursor-pointer list-none font-bold text-on-background hover:bg-surface-container-lowest transition-colors">
+                    SG Arrival Card
+                    <span class="material-symbols-outlined transition-transform group-open:rotate-180 text-primary" data-icon="expand_more">expand_more</span>
+</summary>
+<div class="p-6 pt-0 text-on-surface-variant border-t border-surface-container-high">
+                    Submit your SG Arrival Card (SGAC) online up to 3 days before your flight. It's free and mandatory for all visitors to clear immigration smoothly.
+                </div>
+</details>
+</div>
+</div>
+</section>
+<!-- Trust & Social Proof -->
+<section class="py-24 px-margin-desktop max-w-container-max mx-auto">
+<h2 class="font-headline-lg text-headline-lg text-on-background text-center mb-16">Trusted by Modern Explorers</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="bg-white p-8 rounded-2xl shadow-sm border border-surface-container-high">
+<div class="flex text-primary mb-4">
+<span class="material-symbols-outlined" data-icon="star" data-weight="fill">star</span>
+<span class="material-symbols-outlined" data-icon="star" data-weight="fill">star</span>
+<span class="material-symbols-outlined" data-icon="star" data-weight="fill">star</span>
+<span class="material-symbols-outlined" data-icon="star" data-weight="fill">star</span>
+<span class="material-symbols-outlined" data-icon="star" data-weight="fill">star</span>
+</div>
+<p class="italic text-on-surface-variant mb-6">"LionCity Planner saved me hours. The way it integrated Klook bookings directly into my daily schedule was a game changer for our family trip."</p>
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-container-high"></div>
+<div>
+<p class="font-bold text-sm">Sarah Jenkins</p>
+<p class="text-xs text-secondary">Solo Traveler from Melbourne</p>
+</div>
+</div>
+</div>
+<div class="bg-white p-8 rounded-2xl shadow-sm border border-surface-container-high">
+<div class="flex text-primary mb-4">
+<span class="material-symbols-outlined" data-icon="star" data-weight="fill">star</span>
+<span class="material-symbols-outlined" data-icon="star" data-weight="fill">star</span>
+<span class="material-symbols-outlined" data-icon="star" data-weight="fill">star</span>
+<span class="material-symbols-outlined" data-icon="star" data-weight="fill">star</span>
+<span class="material-symbols-outlined" data-icon="star" data-weight="fill">star</span>
+</div>
+<p class="italic text-on-surface-variant mb-6">"The hawker recommendations were spot on. We found hidden gems in Tiong Bahru we never would have discovered on our own."</p>
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-container-high"></div>
+<div>
+<p class="font-bold text-sm">David Chen</p>
+<p class="text-xs text-secondary">Food Critic &amp; Blogger</p>
+</div>
+</div>
+</div>
+<div class="bg-white p-8 rounded-2xl shadow-sm border border-surface-container-high">
+<div class="flex text-primary mb-4">
+<span class="material-symbols-outlined" data-icon="star" data-weight="fill">star</span>
+<span class="material-symbols-outlined" data-icon="star" data-weight="fill">star</span>
+<span class="material-symbols-outlined" data-icon="star" data-weight="fill">star</span>
+<span class="material-symbols-outlined" data-icon="star" data-weight="fill">star</span>
+<span class="material-symbols-outlined" data-icon="star" data-weight="fill">star</span>
+</div>
+<p class="italic text-on-surface-variant mb-6">"Planning for 6 people is hard. This site made the logistics of transport and group tickets incredibly easy to manage in one place."</p>
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-container-high"></div>
+<div>
+<p class="font-bold text-sm">Elena Rodriguez</p>
+<p class="text-xs text-secondary">Family Trip Organizer</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Final CTA -->
+<section class="py-24 px-margin-desktop relative overflow-hidden">
+<div class="absolute inset-0 bg-on-primary-fixed-variant">
+<img alt="Gardens by the Bay Supertrees" class="absolute inset-0 w-full h-full object-cover opacity-30" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDprfimIK57dPMmjiAPLjA2c8497XvM_lv-E-X8taIhMySSayKnbTWLk20vHjjeSn0FYz26fPHQ81ML6DhLdK40DAlVaz6cS7E5TQEeJuTLRcGvlxYwXkTD_Nx4P510y6KaM-s2xWGwh6iqncA238hLV73AjS6v9-Jfog0dO2VjfzguDEuwvuKJvkJawXN6NN_IvNnWbg1O4vylbQPYLG0804iQ83qWttSINhppBHYSB3FMi92PovhtEl0KrH2NCoYw2wBdpWJnb-w"/>
+</div>
+<div class="relative z-10 max-w-container-max mx-auto text-center">
+<h2 class="font-display-lg text-display-lg text-on-primary mb-8">Ready to Go?</h2>
+<p class="font-body-lg text-body-lg text-on-primary/80 mb-12 max-w-xl mx-auto">Join thousands of travelers who planned their perfect Singapore getaway with us.</p>
+<button class="bg-primary text-on-primary px-12 py-5 rounded-full font-headline-md text-headline-md hover:bg-primary-container transition-all shadow-xl">Plan My Singapore Trip</button>
+</div>
+</section>
+<!-- Footer (Replaced with Component 5 Predicted) -->
+<footer class="w-full mt-auto bg-surface-container-lowest border-t border-secondary-container">
+<div class="max-w-container-max mx-auto px-margin-desktop py-12 flex flex-col md:flex-row justify-between items-center gap-8 font-label-md text-label-md">
+<div class="font-headline-sm text-headline-md font-bold text-primary">LionCity Planner</div>
+<div class="flex flex-wrap justify-center gap-6">
+<a class="text-secondary hover:text-primary hover:underline transition-all cursor-pointer" href="#">About Us</a>
+<a class="text-secondary hover:text-primary hover:underline transition-all cursor-pointer" href="#">Contact</a>
+<a class="text-secondary hover:text-primary hover:underline transition-all cursor-pointer" href="#">Privacy Policy</a>
+<a class="text-secondary hover:text-primary hover:underline transition-all cursor-pointer" href="#">Terms of Service</a>
+<a class="text-secondary hover:text-primary hover:underline transition-all cursor-pointer" href="#">FAQ</a>
+</div>
+<div class="flex items-center gap-6">
+<p class="text-secondary">© 2024 LionCity Planner. All rights reserved.</p>
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-secondary hover:text-primary cursor-pointer transition-colors" data-icon="facebook">social_leaderboard</span>
+<span class="material-symbols-outlined text-secondary hover:text-primary cursor-pointer transition-colors" data-icon="instagram">retweet</span>
+<span class="material-symbols-outlined text-secondary hover:text-primary cursor-pointer transition-colors" data-icon="tiktok">youtube_trending</span>
+</div>
+</div>
+</div>
+</footer>
+<script>
+    // Simple scroll effect for navbar
+    window.addEventListener('scroll', () => {
+        const nav = document.querySelector('nav');
+        if (window.scrollY > 50) {
+            nav.classList.add('bg-surface/95', 'backdrop-blur-sm', 'shadow-sm');
+        } else {
+            nav.classList.remove('bg-surface/95', 'backdrop-blur-sm', 'shadow-sm');
+        }
+    });
+</script>
+</body></html>
